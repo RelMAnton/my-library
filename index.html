@@ -211,7 +211,7 @@
     <button class="filter-tab" onclick="setFilter('reading',this)">Reading</button>
     <button class="filter-tab" onclick="setFilter('finished',this)">Finished</button>
     <button class="filter-tab" onclick="setFilter('want',this)">Want to read</button>
-    <button class="filter-tab" onclick="setFilter('dropped',this)">Dropped</button>
+    <button class="filter-tab" onclick="setFilter('dropped',this)">Parked</button>
     <button class="filter-tab" onclick="setFilter('book',this)">📖 Books</button>
     <button class="filter-tab" onclick="setFilter('audio',this)">🎧 Audio</button>
   </div>
@@ -228,11 +228,6 @@
     <div class="stat-card"><div class="stat-value" id="s-total">0</div><div class="stat-label">Total added</div></div>
     <div class="stat-card"><div class="stat-value" id="s-books">0</div><div class="stat-label">Books</div></div>
     <div class="stat-card"><div class="stat-value" id="s-audio">0</div><div class="stat-label">Audiobooks</div></div>
-  </div>
-  <div class="section-title">Average rating</div>
-  <div class="stat-card" style="margin-bottom:20px;text-align:center">
-    <div class="stat-value" id="s-avg">–</div>
-    <div style="font-size:18px;margin-top:6px;color:var(--gold)" id="s-avg-stars"></div>
   </div>
   <div class="section-title">Recently finished</div>
   <div class="book-list" id="recentList"></div>
@@ -309,7 +304,7 @@
         <option value="want">Want to read</option>
         <option value="reading" selected>Currently reading</option>
         <option value="finished">Finished</option>
-        <option value="dropped">Dropped</option>
+        <option value="dropped">Parked</option>
       </select>
     </div>
 
@@ -366,7 +361,7 @@ function setFilter(f, el) {
 }
 
 const STATUS_PILL  = { reading:'pill-reading', finished:'pill-finished', want:'pill-want', dropped:'pill-dropped' };
-const STATUS_LABEL = { reading:'Reading', finished:'Finished', want:'Want to read', dropped:'Dropped' };
+const STATUS_LABEL = { reading:'Reading', finished:'Finished', want:'Want to read', dropped:'Parked' };
 
 function renderShelf() {
   let list = books;
